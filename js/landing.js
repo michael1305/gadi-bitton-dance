@@ -131,7 +131,12 @@
     $('h-l1').parentElement.hidden = !h.l1 && !h.l2;
     $('h-tag').textContent = T(h.tag);
     $('h-tag').hidden = !h.tag;
-    $('h-lead').textContent = T(h.lead);
+    // Lead on two lines: break after the first "!" (beginners), otherwise at the first " — " (harkadot).
+    // A line break typed in the back office wins.
+    $('h-lead').textContent = (() => { const x = String(T(h.lead) || '');
+      if (x.includes('\n')) return x;
+      if (/!\s+\S/.test(x)) return x.replace(/!\s+/, '!\n');
+      return x.replace(/\s+[—–-]\s+(\S)/, (m, c) => '\n' + c.toUpperCase()); })();
 
     $('details-h').textContent = T(t.detailsTitle);
     $('price-k').textContent = T(t.priceLabel);
