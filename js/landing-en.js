@@ -24,6 +24,7 @@ window.LANDING_EN = (function () {
     'מהצעד הראשון': 'From the Very First Step',
     'חוג חדש למתחילים': 'New class for beginners',
     'שמחים על התעניינותך! בחרו את הקבוצה שהכי נוחה לכם — וניפגש במעגל.': "We're glad you're interested! Pick the group that suits you best — see you in the circle.",
+    'בחרו את הקבוצה שהכי נוחה לכם — וניפגש במעגל.': 'Pick the group that suits you best — see you in the circle.',
     'בחרו את ההרקדה שלכם — ומחכים לכם במעגל!': 'Pick your dance night — we’re waiting for you in the circle!',
     // texts
     'פרטי הקבוצה': 'Class details',

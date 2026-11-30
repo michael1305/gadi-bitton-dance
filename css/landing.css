@@ -50,7 +50,7 @@ h1 .l2 { display: block; color: var(--on-day-accent, var(--gold)); }
   display: inline-block; padding: 4px 12px; border-radius: 99px;
   background: var(--rose); color: #fff; font-weight: 700; font-size: .9rem;
 }
-.lead { font-size: clamp(.95rem, 4.3vw, 1.08rem); margin: 10px auto 0; opacity: .92; max-width: 44ch; text-align: center; white-space: pre-line; text-wrap: balance; }
+.lead { font-size: clamp(.95rem, 4.3vw, 1.08rem); font-weight: 700; margin: 10px auto 0; opacity: .95; max-width: 44ch; text-align: center; white-space: pre-line; text-wrap: balance; }
 
 /* Group picker */
 .picker {
