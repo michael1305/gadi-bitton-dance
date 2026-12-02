@@ -104,8 +104,10 @@
     var overlay = document.querySelector('.dance-modal-overlay');
     var photo = overlay.querySelector('.dm-photo');
     var noPhoto = overlay.querySelector('.no-photo');
-    if (dance.photo) {
-      photo.src = BASE + dance.photo;
+    // a photo uploaded in the back office (data URL) wins over the image file
+    var uploaded = /^data:image\/(png|jpe?g|webp);base64,/.test(dance.photoData || '') ? dance.photoData : '';
+    if (uploaded || dance.photo) {
+      photo.src = uploaded || BASE + dance.photo;
       photo.alt = dance.nameHe;
       photo.style.display = 'block';
       noPhoto.style.display = 'none';
@@ -211,8 +213,27 @@
     render();
   }
 
-  fetch(BASE + 'data/dances.json')
-    .then(function (r) { return r.json(); })
+  // The catalog is edited in the club back office (club.gadibitton.co.il/office.html → Firestore
+  // "dances", public read). data/dances.json is only the fallback (before the import / if it fails).
+  var FS_DANCES = 'https://firestore.googleapis.com/v1/projects/club-app-8f954/databases/(default)/documents/dances?pageSize=300';
+  function fetchFirestore(token, acc) {
+    return fetch(FS_DANCES + (token ? '&pageToken=' + encodeURIComponent(token) : ''), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        (j.documents || []).forEach(function (doc) {
+          var o = {};
+          Object.keys(doc.fields || {}).forEach(function (k) { var v = doc.fields[k]; if (v && 'stringValue' in v) o[k] = v.stringValue; });
+          if (o.nameHe) acc.push(o);
+        });
+        return j.nextPageToken && acc.length < 3000 ? fetchFirestore(j.nextPageToken, acc) : acc;
+      });
+  }
+  fetchFirestore('', [])
+    .catch(function () { return []; })
+    .then(function (list) {
+      if (list.length) return list.sort(function (a, b) { return String(a.nameHe).localeCompare(String(b.nameHe), 'he'); });
+      return fetch(BASE + 'data/dances.json').then(function (r) { return r.json(); });
+    })
     .then(init)
     .catch(function (err) {
       document.querySelector('.dances-count').textContent = S.loadError;
