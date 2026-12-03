@@ -1,5 +1,5 @@
-/* All-dances page (harkadot.html) — same look as the club app: black, cream, red, gold.
-   Standalone: replaces landing.css on this page. Markup is filled by js/landing.js. */
+/* All-dances and beginners pages (harkadot.html, beginners.html) — same look as the club app: black, cream, red, gold.
+   Standalone: replaces landing.css on these pages. Markup is filled by js/landing.js. */
 :root {
   --ink: #141414; --muted: #6b655c; --cream: #f5f1ea; --line: #ebe4d8;
   --red: #c8202f; --red-dark: #a81a27; --gold: #c9a24a; --gold-l: #e8c97a; --wa: #15803d;
@@ -31,6 +31,9 @@ h1 span { display: block; }
 .tag { display: inline-block; margin-top: 10px; background: var(--red); border-radius: 99px; padding: 2px 12px; font-weight: 700; font-size: .9rem; }
 .lead { margin: 30px 0 0; font-size: 1.25rem; font-weight: 600; line-height: 1.4; white-space: pre-line; text-wrap: balance; }
 .lead::first-line { font-size: 1.75rem; font-weight: 800; }
+/* Under a title (beginners) the lead is plain text */
+h1:not([hidden]) ~ .lead { margin-top: 10px; font-size: 1.1rem; }
+h1:not([hidden]) ~ .lead::first-line { font-size: 1.1rem; font-weight: 600; }
 .lang-btn { position: absolute; top: 18px; inset-inline-end: 14px; z-index: 2; min-height: 40px; padding: 0 16px; border-radius: 99px; border: 1px solid rgba(255,255,255,.35); background: rgba(0,0,0,.45); color: #fff; font: inherit; font-size: .95rem; font-weight: 700; cursor: pointer; }
 
 /* Day tabs */
