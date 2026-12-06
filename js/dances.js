@@ -221,6 +221,7 @@
       .then(function (r) { return r.json(); })
       .then(function (j) {
         (j.documents || []).forEach(function (doc) {
+          if (doc.fields && doc.fields.hidden && doc.fields.hidden.booleanValue === true) return; // hidden in the club back office
           var o = {};
           Object.keys(doc.fields || {}).forEach(function (k) { var v = doc.fields[k]; if (v && 'stringValue' in v) o[k] = v.stringValue; });
           if (o.nameHe) acc.push(o);
