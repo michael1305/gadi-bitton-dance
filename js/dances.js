@@ -147,7 +147,7 @@
     }
 
     var lyricsSection = overlay.querySelector('.dm-lyrics-section');
-    if (dance.lyrics) {
+    if (false) {   // song lyrics are not shown (rights belong to the songwriters)
       overlay.querySelector('.dm-lyrics').textContent = dance.lyrics;
       lyricsSection.style.display = 'block';
     } else {
